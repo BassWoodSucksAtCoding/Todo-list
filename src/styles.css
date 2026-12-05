@@ -11,6 +11,7 @@ body {
     grid-template-rows: 100vh;
 
     color: var(--gray-very-light);
+    font-family: "Outfit", sans-serif;
 }
 
 #sidebar {
