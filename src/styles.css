@@ -15,12 +15,22 @@ body {
     font-family: "Outfit", sans-serif;
 }
 
+h1 {
+    font-size: 40px;
+}
+
 #sidebar {
     background-color: var(--gray);
 }
 
 #main {
     background-color: var(--gray-dark);
+
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+
+    padding: 50px 40px;
 }
 
 .line-break {
