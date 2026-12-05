@@ -1,7 +1,8 @@
 :root {
-    --gray: #141414;
+    --gray: #171717;
     --gray-dark: #111111;
-    --gray-light: #171717;
+    --gray-very-dark: #0c0c0c;
+    --gray-light: #242323;
     --gray-very-light: #999999;
     --font-color: #ffffff;
     --secondary-color: #323185;
@@ -14,24 +15,26 @@ body {
 
     color: var(--font-color);
     font-family: "Outfit", sans-serif;
+
+    background-color: var(--gray-dark);
 }
 
 h1 {
     font-size: 40px;
 }
 
-#sidebar {
-    background-color: var(--gray-dark);
-}
-
 #main {
     background-color: var(--gray);
+    border: 3px var(--gray-light) solid;
+    border-radius: 10px;
+    box-shadow: -5px 5px var(--gray-very-dark);
 
     display: flex;
     flex-direction: column;
     gap: 2em;
 
     padding: 50px 40px;
+    margin: 10px;
 }
 
 .line-break {
