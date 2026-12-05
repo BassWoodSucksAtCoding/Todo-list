@@ -1,13 +1,22 @@
+:root {
+    --gray: #292929;
+    --gray-dark: #121212;
+    --gray-light: #888888;
+    --gray-very-light: #E0E0E0;
+}
+
 body {
     display: grid;
     grid-template-columns: minmax(50px, 1fr) minmax(250px, 5fr);
     grid-template-rows: 100vh;
+
+    color: var(--gray-very-light);
 }
 
 #sidebar {
-    background-color: blue;
+    background-color: var(--gray);
 }
 
 #main {
-    background-color: red;
+    background-color: var(--gray-dark);
 }
