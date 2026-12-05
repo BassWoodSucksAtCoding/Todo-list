@@ -1,3 +1,4 @@
-p {
-    color: brown;
+body {
+    display: grid;
+    grid-template-columns: minmax(50px, 1fr) minmax(250px, 5fr);
 }
