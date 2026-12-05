@@ -57,8 +57,8 @@ h1 {
     background-color: var(--secondary-color);
     border-radius: 50%;
 
-    width: 3em;
-    height: 3em;
+    min-width: 3em;
+    min-height: 3em;
 
     display: flex;
     justify-content: center;
@@ -79,12 +79,18 @@ button {
     width: 100%;
     height: 3em;
 
-    font-size: 300px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.visible-buttons, .invisible-buttons {
+    font-size: 20px;
+    width: 100%;
+    text-align: center;
 }
 
 .visible-buttons > button{
     background-color: var(--secondary-color);
-    border-radius: 10px;
 }
 
 .visible-buttons > button:hover {
@@ -94,9 +100,9 @@ button {
 
 .invisible-buttons{
     background-color: var(--gray);
-    width: 100%;
 }
 
 .invisible-buttons:hover {
+    background-color: var(--gray-light);
     cursor: pointer;
 }
