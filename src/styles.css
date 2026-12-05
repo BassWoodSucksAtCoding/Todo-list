@@ -106,3 +106,14 @@ button {
     background-color: var(--gray-light);
     cursor: pointer;
 }
+
+#projects-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#projects-heading > img:hover {
+    content: url(../Images/plus-square-filled.svg);
+    cursor: pointer;
+}
