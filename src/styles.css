@@ -1,4 +1,13 @@
 body {
     display: grid;
     grid-template-columns: minmax(50px, 1fr) minmax(250px, 5fr);
+    grid-template-rows: 100vh;
+}
+
+#sidebar {
+    background-color: blue;
+}
+
+#main {
+    background-color: red;
 }
