@@ -6,6 +6,7 @@
     --gray-very-light: #999999;
     --font-color: #ffffff;
     --secondary-color: #323185;
+    --secondary-color-dark: #262566;
 }
 
 body {
@@ -75,12 +76,27 @@ button {
     color: var(--font-color);
     border: none;
 
-    width: calc(100% - 30px);
-    height: 2.5em;
+    width: 100%;
+    height: 3em;
 
+    font-size: 300px;
+}
+
+.visible-buttons > button{
+    background-color: var(--secondary-color);
     border-radius: 10px;
 }
 
-#add-task {
-    background-color: var(--secondary-color);
+.visible-buttons > button:hover {
+    background-color: var(--secondary-color-dark);
+    cursor: pointer;
+}
+
+.invisible-buttons{
+    background-color: var(--gray);
+    width: 100%;
+}
+
+.invisible-buttons:hover {
+    cursor: pointer;
 }
