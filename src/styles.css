@@ -153,10 +153,16 @@ dialog > div > button:hover {
     cursor: pointer;
 }
 
+dialog button {
+    width: 100px;
+    height: 2em;
+}
+
 #new-task-buttons {
     display: flex;
     gap: 30px;
-    padding: 10px;
+
+    padding-top: 20px;
 }
 
 #new-task-text {

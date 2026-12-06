@@ -21,8 +21,6 @@
             <button command="show-modal" commandfor="new-task">Add Task</button>
 
             <dialog id="new-task">
-                <p>This dialog was opened using an invoker command.</p>
-
                 <form>
                     <div id="new-task-text">
                         <input type="text" placeholder="Task Name" id="new-task-title" name="new-task-title">
@@ -30,7 +28,7 @@
                     </div>
 
                     <div id="new-task-buttons">
-                        <button type="submit" id="add-task">Confirm New Task</button>
+                        <button type="submit" id="add-task">Confirm</button>
                         <button commandfor="new-task" command="close" class="close">Close</button>
                     </div>
                 </form>
