@@ -18,7 +18,12 @@
         <div class="line-break"></div>
 
         <div class="visible-buttons">
-            <button>Add Task</button>
+            <button command="show-modal" commandfor="new-task">Add Task</button>
+
+            <dialog id="new-task">
+                <p>This dialog was opened using an invoker command.</p>
+                <button commandfor="new-task" command="close">Close</button>
+            </dialog>
         </div>
 
         <button class="invisible-buttons">Inbox</button>

@@ -117,3 +117,20 @@ button {
     content: url(../Images/plus-square-filled.svg);
     cursor: pointer;
 }
+
+dialog {
+    background-color: var(--gray);
+    border: 3px var(--gray-light) solid;
+    border-radius: 10px;
+    box-shadow: 5px 5px var(--gray-very-dark);
+
+    color: var(--font-color);
+}
+
+dialog > button {
+    background-color: rgb(141, 28, 28);
+}
+
+dialog > button:hover {
+    cursor: pointer;
+}
