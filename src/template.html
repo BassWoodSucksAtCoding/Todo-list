@@ -23,10 +23,17 @@
             <dialog id="new-task">
                 <p>This dialog was opened using an invoker command.</p>
 
-                <div>
-                    <button type="submit" id="add-task">Confirm New Task</button>
-                    <button commandfor="new-task" command="close">Close</button>
-                </div>
+                <form>
+                    <div id="new-task-text">
+                        <label for="new-task-desc">New task...</label>
+                        <textarea id="new-task-desc" name="desc" rows="50" cols="4" maxlength="200" required> </textarea>
+                    </div>
+
+                    <div id="new-task-buttons">
+                        <button type="submit" id="add-task">Confirm New Task</button>
+                        <button commandfor="new-task" command="close" class="close">Close</button>
+                    </div>
+                </form>
             </dialog>
         </div>
 

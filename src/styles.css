@@ -1,7 +1,7 @@
 :root {
     --gray: #171717;
     --gray-dark: #111111;
-    --gray-very-dark: #0c0c0c;
+    --gray-very-dark: #0a0a0a;
     --gray-light: #242323;
     --gray-very-light: #999999;
     --font-color: #ffffff;
@@ -83,6 +83,10 @@ button {
     border-radius: 10px;
 }
 
+button:hover {
+    cursor: pointer;
+}
+
 .visible-buttons, .invisible-buttons {
     font-size: 20px;
     width: 100%;
@@ -122,21 +126,40 @@ dialog {
     background-color: var(--gray);
     border: 3px var(--gray-light) solid;
     border-radius: 10px;
-    box-shadow: 5px 5px var(--gray-very-dark);
+    box-shadow: 10px 10px var(--gray-very-dark);
 
     color: var(--font-color);
+
+    width: 50vw;
 }
 
-dialog > div > button {
+.close {
     background-color: rgb(141, 28, 28);
+}
+
+.close:hover {
+    background-color: rgb(105, 21, 21);
+}
+
+#add-task{
+    background-color: var(--secondary-color);
+}
+
+#add-task:hover{
+    background-color: var(--secondary-color-dark);
 }
 
 dialog > div > button:hover {
     cursor: pointer;
 }
 
-dialog > div {
+#new-task-buttons {
     display: flex;
     gap: 30px;
     padding: 20px;
+}
+
+#new-task-text {
+    display: flex;
+    flex-direction: column;
 }
