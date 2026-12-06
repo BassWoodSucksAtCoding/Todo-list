@@ -162,4 +162,23 @@ dialog > div > button:hover {
 #new-task-text {
     display: flex;
     flex-direction: column;
+    align-items: baseline;
+
+    padding: 20px;
+    background-color: var(--gray-light);
+    outline: 3px solid var(--gray-very-light);
+    border-radius: 10px;
+}
+
+input {
+    resize: none;
+    background-color: var(--gray-light);
+    outline: none;
+    border: none;
+    color: var(--font-color);
+    border-radius: 10px;
+
+    height: 2em;
+    width: 100%;
+    text-indent: 5px;
 }
