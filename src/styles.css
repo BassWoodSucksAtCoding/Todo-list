@@ -127,10 +127,16 @@ dialog {
     color: var(--font-color);
 }
 
-dialog > button {
+dialog > div > button {
     background-color: rgb(141, 28, 28);
 }
 
-dialog > button:hover {
+dialog > div > button:hover {
     cursor: pointer;
+}
+
+dialog > div {
+    display: flex;
+    gap: 30px;
+    padding: 20px;
 }
