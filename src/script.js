@@ -1,4 +1,8 @@
 import "./styles.css";
 import "./reset.css";
 
-const dialogSubmit = document.querySelector("#add-task")
+const addTaskBTN = document.querySelector("#add-task");
+
+addTaskBTN.addEventListener('click', event => {
+    event.preventDefault();
+});

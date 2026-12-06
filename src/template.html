@@ -23,13 +23,13 @@
             <dialog id="new-task">
                 <form>
                     <div id="new-task-text">
-                        <input type="text" placeholder="Task Name" id="new-task-title" name="new-task-title">
-                        <input type="text" placeholder="Description" id="new-task-desc" name="new-task-desc">
+                        <input type="text" placeholder="Task Name" id="new-task-title" name="new-task-title" required>
+                        <input type="text" placeholder="Description" id="new-task-desc" name="new-task-desc" required>
                     </div>
 
                     <div id="new-task-buttons">
                         <button type="submit" id="add-task">Confirm</button>
-                        <button commandfor="new-task" command="close" class="close">Close</button>
+                        <button type="button" commandfor="new-task" command="close" class="close">Close</button>
                     </div>
                 </form>
             </dialog>
