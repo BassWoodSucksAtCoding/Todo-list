@@ -156,7 +156,7 @@ dialog > div > button:hover {
 #new-task-buttons {
     display: flex;
     gap: 30px;
-    padding: 20px;
+    padding: 10px;
 }
 
 #new-task-text {
@@ -166,7 +166,6 @@ dialog > div > button:hover {
 
     padding: 20px;
     background-color: var(--gray-light);
-    outline: 3px solid var(--gray-very-light);
     border-radius: 10px;
 }
 
@@ -181,4 +180,17 @@ input {
     height: 2em;
     width: 100%;
     text-indent: 5px;
+}
+
+#new-task-title {
+    font-size: 30px;
+}
+
+#new-task-title::placeholder{
+    color: var(--font-color);
+}
+
+#new-task-desc::placeholder,
+#new-task-desc {
+    color: var(--gray-very-light);
 }
