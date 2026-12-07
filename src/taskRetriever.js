@@ -18,33 +18,24 @@ function cloneTask() {
     const newTask = progenitorTask.cloneNode(true);
     newTask.id = null;
 
-    const titleH2 = newTask.querySelector('div > h2');
-    const descP = newTask.querySelector('div > p');
+    todoHolder.appendChild(newTask)
 
-    return {titleH2, descP};
+    const title = newTask.querySelector('div > h2');
+    const description = newTask.querySelector('div > p');
+
+    return {title, description};
 }
 
 addTaskBTN.addEventListener('click', event => {
-    console.log("aaa")
-
-    const newTask = document.createElement('div');
-    newTask.classList.add('task');
-
+    const newTask = cloneTask();
     const taskContents = retrieveTask();
 
     if (taskContents === undefined) {
         return
     }
 
-    const newTitle = document.createElement('h2');
-    newTitle.textContent = taskContents.title;
-    newTask.appendChild(newTitle);
-
-    const newDesc = document.createElement('p');
-    newDesc.textContent = taskContents.description;
-    newTask.appendChild(newDesc);
-
-    todoHolder.appendChild(newTask);
+    newTask.title.textContent = taskContents.title;
+    newTask.description.textContent = taskContents.description;
 });
 
 
