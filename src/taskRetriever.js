@@ -13,6 +13,17 @@ function retrieveTask() {
     return {description, title}
 };
 
+function cloneTask() {
+    const progenitorTask = document.querySelector("#progenitor-task");
+    const newTask = progenitorTask.cloneNode(true);
+    newTask.id = null;
+
+    const titleH2 = newTask.querySelector('div > h2');
+    const descP = newTask.querySelector('div > p');
+
+    return {titleH2, descP};
+}
+
 addTaskBTN.addEventListener('click', event => {
     console.log("aaa")
 
