@@ -222,3 +222,7 @@ input {
     gap: 30px;
 
 }
+
+.task > img:hover {
+    cursor: pointer;
+}
