@@ -42,7 +42,6 @@ h1 {
 }
 
 #main {
-
     display: flex;
     flex-direction: column;
     gap: 1em;
@@ -90,13 +89,14 @@ button:hover {
     cursor: pointer;
 }
 
-.visible-buttons, .invisible-buttons {
+.visible-buttons,
+.invisible-buttons {
     font-size: 20px;
     width: 100%;
     text-align: center;
 }
 
-.visible-buttons > button{
+.visible-buttons > button {
     background-color: var(--secondary-color);
 }
 
@@ -105,7 +105,7 @@ button:hover {
     cursor: pointer;
 }
 
-.invisible-buttons{
+.invisible-buttons {
     background-color: var(--gray);
 }
 
@@ -144,11 +144,11 @@ dialog {
     background-color: rgb(105, 21, 21);
 }
 
-#add-task{
+#add-task {
     background-color: var(--secondary-color);
 }
 
-#add-task:hover{
+#add-task:hover {
     background-color: var(--secondary-color-dark);
 }
 
@@ -195,7 +195,7 @@ input {
     font-size: 30px;
 }
 
-#new-task-title::placeholder{
+#new-task-title::placeholder {
     color: var(--font-color);
 }
 
@@ -221,7 +221,6 @@ input {
     display: flex;
     flex-direction: column;
     gap: 30px;
-
 }
 
 .task > img:hover {
