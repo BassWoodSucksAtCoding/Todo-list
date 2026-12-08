@@ -22,9 +22,11 @@ function cloneTask() {
 
     const title = newTask.querySelector('div > h2');
     const description = newTask.querySelector('div > p');
+    const checkBTN = newTask.querySelector('img')
 
-    return {title, description};
+    return {newTask, title, description, checkBTN};
 }
+
 
 addTaskBTN.addEventListener('click', event => {
     const newTask = cloneTask();
@@ -36,6 +38,9 @@ addTaskBTN.addEventListener('click', event => {
 
     newTask.title.textContent = taskContents.title;
     newTask.description.textContent = taskContents.description;
+
+    console.log(newTask)
+
 });
 
 
