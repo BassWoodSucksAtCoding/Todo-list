@@ -257,9 +257,30 @@ input {
 }
 
 #days > button {
-    background-color: var(--gray-light);
     border-radius: 100px;
 
     width: 1.7em;
     height: 1.7em;
+}
+
+.title-date {
+    background-color: var(--gray-light);
+}
+
+.valid-date {
+    background-color: var(--gray);
+}
+
+.valid-date:hover {
+    background-color: var(--gray-light);
+}
+
+.invalid-date {
+    background-color: var(--gray);
+    color: var(--gray-very-light);
+}
+
+.title-date:hover,
+.invalid-date:hover {
+    cursor: default;
 }

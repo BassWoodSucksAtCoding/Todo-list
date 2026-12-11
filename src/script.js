@@ -1,6 +1,7 @@
 import "./styles.css";
 import "./reset.css";
 import "./taskRetriever.js";
+import "./calendar.js";
 
 import radioOn from "../Images/radio-button-on.svg";
 import radioOff from "../Images/radio-button-off.svg";
