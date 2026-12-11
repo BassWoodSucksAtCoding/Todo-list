@@ -256,9 +256,9 @@ input {
     gap: 5px;
 }
 
+#calendar-title > button,
 #days > button {
     border-radius: 100px;
-
     width: 1.7em;
     height: 1.7em;
 }
@@ -283,4 +283,17 @@ input {
 .title-date:hover,
 .invalid-date:hover {
     cursor: default;
+}
+
+#calendar-title {
+    display: flex;
+    justify-content: space-around;
+}
+
+#calendar-title > button {
+    background-color: var(--gray);
+}
+
+#calendar-title > button:hover {
+    background-color: var(--gray-light);
 }
