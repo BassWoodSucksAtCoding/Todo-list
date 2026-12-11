@@ -248,14 +248,10 @@ input {
     display: flex;
     width: 100%;
     justify-content: space-evenly;
+    padding: 5px;
 }
 
 #dayNames > button {
-    background-color: none;
-}
-
-#dayNames > button:hover {
     background-color: var(--gray-light);
-    cursor: pointer;
     border-radius: 100px;
 }
