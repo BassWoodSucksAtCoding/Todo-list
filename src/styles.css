@@ -240,6 +240,7 @@ input {
     border-radius: 10px;
 
     margin-top: 15px;
+    padding-top: 10px;
 
     position: fixed;
 }
@@ -249,9 +250,14 @@ input {
     width: 100%;
     justify-content: space-evenly;
     padding: 5px;
+
+    gap: 5px;
 }
 
 #dayNames > button {
     background-color: var(--gray-light);
     border-radius: 100px;
+
+    width: 1.7em;
+    height: 1.7em;
 }
