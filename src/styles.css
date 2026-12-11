@@ -245,16 +245,18 @@ input {
     position: fixed;
 }
 
-#dayNames {
-    display: flex;
-    width: 100%;
-    justify-content: space-evenly;
+#days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+
     padding: 5px;
+    margin: 5px;
 
     gap: 5px;
 }
 
-#dayNames > button {
+#days > button {
     background-color: var(--gray-light);
     border-radius: 100px;
 
