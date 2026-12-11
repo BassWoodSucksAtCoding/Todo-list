@@ -144,11 +144,11 @@ dialog {
     background-color: rgb(105, 21, 21);
 }
 
-#add-task {
+.blue-button {
     background-color: var(--secondary-color);
 }
 
-#add-task:hover {
+.blue-button:hover {
     background-color: var(--secondary-color-dark);
 }
 
@@ -225,4 +225,21 @@ input {
 
 .task > img:hover {
     cursor: pointer;
+}
+
+#new-task {
+    position: relative;
+}
+
+#calendar {
+    width: 300px;
+    height: 300px;
+
+    border: 3px solid var(--gray-light);
+    background-color: var(--gray);
+    border-radius: 10px;
+
+    margin-top: 15px;
+
+    position: fixed;
 }
