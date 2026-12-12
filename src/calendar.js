@@ -1,6 +1,8 @@
 const dayDiv = document.querySelector("#days");
 import { getDaysInMonth } from "date-fns";
-import { da } from "date-fns/locale";
+import { subDays } from "date-fns";
+import { addDays } from "date-fns";
+import { isThisMonth } from "date-fns";
 
 function populateDiv() {
     for (let i = 0; i < 35; i++) {
@@ -21,8 +23,18 @@ function formatDate(title) {
     const day = date.getDay(2)
     const dayCount = getDaysInMonth(date)
 
-    return {day, dayCount}
+    return {date, day, dayCount, title}
+}
+
+function printDates(date) {
+    const startDate = subDays(date.date, date.day)
+    console.log(startDate)
+
+    for (let i = 0; i < 35; i++){
+        console.log(addDays(startDate, i))
+    }
 }
 
 populateDiv()
-console.log(formatDate("February 2024"))
+const date = formatDate("December 2026")
+printDates(date)
