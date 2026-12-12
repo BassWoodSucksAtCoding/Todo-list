@@ -2,17 +2,27 @@ const dayDiv = document.querySelector("#days");
 import { getDaysInMonth } from "date-fns";
 import { subDays } from "date-fns";
 import { addDays } from "date-fns";
-import { isThisMonth } from "date-fns";
 
-function populateDiv() {
-    for (let i = 0; i < 35; i++) {
+function populateDiv(date) {
+    // for (let i = 0; i < 35; i++) {
+    //     const newButton = document.createElement("button");
+    //     newButton.textContent = i + 1;
+    //     if (i < 31) {
+    //         newButton.classList.add("valid-date");
+    //     } else {
+    //         newButton.classList.add("invalid-date");
+    //     }
+    //     dayDiv.appendChild(newButton);
+    // }
+
+    const startDate = subDays(date.date, date.day)
+
+    for (let i = 0; i < 35; i++){
         const newButton = document.createElement("button");
-        newButton.textContent = i + 1;
-        if (i < 31) {
-            newButton.classList.add("valid-date");
-        } else {
-            newButton.classList.add("invalid-date");
-        }
+        const newDate = addDays(startDate, i)
+        newButton.textContent = newDate.getDate();
+
+
         dayDiv.appendChild(newButton);
     }
 }
@@ -31,10 +41,9 @@ function printDates(date) {
     console.log(startDate)
 
     for (let i = 0; i < 35; i++){
-        console.log(addDays(startDate, i))
+        console.log(addDays(startDate, i).getDate())
     }
 }
 
-populateDiv()
 const date = formatDate("December 2026")
-printDates(date)
+populateDiv(date)
