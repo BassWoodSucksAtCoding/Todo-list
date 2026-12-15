@@ -26,6 +26,14 @@ function populateDiv(date) {
     }
 }
 
+function dePopulateDiv() {
+    const validDates = dayDiv.querySelectorAll(".valid-date");
+    const invalidDates = dayDiv.querySelectorAll(".invalid-date");
+
+    validDates.forEach(date => date.remove());
+    invalidDates.forEach(date => date.remove());
+}
+
 function formatDate(title) {
     const date = new Date(title)
     const day = date.getDay(2)
@@ -41,17 +49,24 @@ function changeMonth(changeNum) {
 
     const monthName = format(newDate,  "MMMM")
     calendarTitle.textContent = `${monthName} ${newDate.getFullYear()}`
+    return formatDate(newDate)
+}
+
+function updateCalendar(changeNum) {
+    const newDate = changeMonth(changeNum)
+    dePopulateDiv()
+    populateDiv(newDate)
 }
 
 const previousMonth = document.querySelector("#previous-month")
 const nextMonth = document.querySelector("#next-month")
 
 previousMonth.addEventListener('click', event => {
-    changeMonth(-1)
+    updateCalendar(-1)
 })
 
 nextMonth.addEventListener('click', event => {
-    changeMonth(1)
+    updateCalendar(1)
 })
 
 const date = formatDate("December 2026")
