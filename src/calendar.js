@@ -17,6 +17,11 @@ function populateDiv(date) {
 
         if (newDate.getMonth() === date.date.getMonth()) {
             newButton.classList.add("valid-date");
+            newButton.addEventListener('click', event => {
+                const setDate = document.querySelector("#set-date")
+                setDate.textContent = format(newDate, 'MM/dd/yyyy')
+                setDate.style.width = "fit-content";
+            })
         } else {
             newButton.classList.add("invalid-date");
         }
