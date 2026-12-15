@@ -9,7 +9,7 @@ import { addMonths } from "date-fns";
 function populateDiv(date) {
     const startDate = subDays(date.date, date.day)
 
-    for (let i = 0; i < 35; i++){
+    for (let i = 0; i < 42; i++){
         const newButton = document.createElement("button");
         const newDate = addDays(startDate, i)
 
