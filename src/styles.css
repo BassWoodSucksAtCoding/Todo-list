@@ -206,6 +206,15 @@ input {
     text-indent: 5px;
 }
 
+#new-task {
+    margin-top: 250px;
+}
+
+#new-task::backdrop {
+  background-color: rgba(0, 0, 0, 0.39); 
+  backdrop-filter: blur(2px);
+}
+
 #new-task-title {
     font-size: 30px;
 }
