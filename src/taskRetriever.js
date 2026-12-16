@@ -56,6 +56,6 @@ addTaskBTN.addEventListener("click", (event) => {
     }
 
     resetDialog();
-
-    console.log(newTask);
+    const newTaskDialog = document.querySelector("#new-task");
+    newTaskDialog.close();
 });

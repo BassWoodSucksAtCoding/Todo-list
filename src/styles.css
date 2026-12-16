@@ -61,6 +61,10 @@ h5 {
     min-height: 0.1px;
 }
 
+#progenitor-task {
+    display: none;
+}
+
 #account > div {
     background-color: var(--secondary-color);
     border-radius: 50%;
