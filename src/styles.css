@@ -31,6 +31,8 @@ h1 {
 h5 {
     color: var(--secondary-color-light);
     font-weight: 400;
+
+    margin: 20px 0px !important;
 }
 
 #sidebar {
@@ -50,7 +52,6 @@ h5 {
 #main {
     display: flex;
     flex-direction: column;
-    gap: 1em;
 
     padding: 50px 40px;
 }
@@ -244,7 +245,8 @@ input {
 #todo-holder {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 .task > img:hover {
