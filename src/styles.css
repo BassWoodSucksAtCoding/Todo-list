@@ -258,6 +258,8 @@ input {
     padding-top: 10px;
 
     position: fixed;
+
+    display: none;
 }
 
 #days {

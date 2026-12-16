@@ -25,7 +25,7 @@ function populateDiv(date) {
         } else {
             newButton.classList.add("invalid-date");
         }
-        
+
         dayDiv.appendChild(newButton);
     }
 }
@@ -81,3 +81,14 @@ previousMonth.addEventListener("click", (event) => {
 nextMonth.addEventListener("click", (event) => {
     updateCalendar(1);
 });
+
+
+const setDate = document.querySelector("#set-date")
+setDate.addEventListener("click", event => {
+    const calendar = document.querySelector("#calendar")
+    if (calendar.style.display === "block") {
+        calendar.style.display = "none"
+    } else {
+        calendar.style.display = "block"
+    }
+})
