@@ -7,6 +7,7 @@
     --gray-very-light-transparent: #9999996b;
     --font-color: #ffffff;
     --font-color-transparent: #ffffff67;
+    --secondary-color-light: #9795ffe3;
     --secondary-color: #323185;
     --secondary-color-dark: #262566;
 }
@@ -25,6 +26,11 @@ body {
 h1 {
     font-size: 40px;
     border-bottom: 0.5px solid var(--gray-very-light-transparent);
+}
+
+h5 {
+    color: var(--secondary-color-light);
+    font-weight: 400;
 }
 
 #sidebar {
