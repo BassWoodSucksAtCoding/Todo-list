@@ -142,7 +142,8 @@ dialog {
     width: 50vw;
 }
 
-.close,.blue-button {
+.close,
+.blue-button {
     padding: 0px 10px;
 }
 
