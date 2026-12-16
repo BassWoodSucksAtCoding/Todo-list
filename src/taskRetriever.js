@@ -1,6 +1,38 @@
 const addTaskBTN = document.querySelector("#add-task");
 const todoHolder = document.querySelector("#todo-holder");
 
+import radioOn from "../Images/radio-button-on.svg";
+import radioOff from "../Images/radio-button-off.svg";
+
+function addCheckEvent(newTask) {
+    const checkBTN = newTask.newTask.querySelector("img")
+    checkBTN.addEventListener("click", (event) => {
+        if (checkBTN.src === radioOn) {
+            checkBTN.src = radioOff;
+
+            resetStyles(newTask.title);
+            resetStyles(newTask.description);
+        } else {
+            checkBTN.src = radioOn;
+
+            checkedStyles(newTask.title);
+            checkedStyles(newTask.description);
+        }
+    });
+}
+
+function resetStyles(component) {
+    component.style.textDecoration = "none";
+    component.style.fontStyle = "";
+    component.style.color = "#ffffff";
+}
+
+function checkedStyles(component) {
+    component.style.textDecoration = "line-through";
+    component.style.fontStyle = "italic";
+    component.style.color = "#ffffff67";
+}
+
 function retrieveTask() {
     const taskForm = document.querySelector("#new-task > form");
     const description = taskForm.elements["new-task-desc"].value;
@@ -47,6 +79,7 @@ addTaskBTN.addEventListener("click", (event) => {
     }
 
     const newTask = cloneTask();
+    addCheckEvent(newTask)
 
     newTask.title.textContent = taskContents.title;
     newTask.description.textContent = taskContents.description;
