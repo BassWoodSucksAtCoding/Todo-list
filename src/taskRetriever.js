@@ -38,7 +38,6 @@ function retrieveTask() {
     const description = taskForm.elements["new-task-desc"].value;
     const title = taskForm.elements["new-task-title"].value;
     const dueDate = document.querySelector("#set-date").textContent;
-    console.log(dueDate);
 
     if (description === "" || title === "") {
         return undefined;
@@ -70,14 +69,7 @@ function resetDialog() {
     dueDate.textContent = "Set Date";
 }
 
-addTaskBTN.addEventListener("click", (event) => {
-    event.preventDefault();
-    const taskContents = retrieveTask();
-
-    if (taskContents === undefined) {
-        return;
-    }
-
+function addDataToTask(taskContents) {
     const newTask = cloneTask();
     addCheckEvent(newTask)
 
@@ -87,8 +79,37 @@ addTaskBTN.addEventListener("click", (event) => {
     if (taskContents.dueDate.textContent !== "Set Date") {
         newTask.dueDate.textContent = `Due: ${taskContents.dueDate}`;
     }
+}
 
+addTaskBTN.addEventListener("click", (event) => {
+    event.preventDefault();
+    const taskContents = retrieveTask();
+
+    if (taskContents === undefined) {
+        return;
+    }
+
+    addDataToTask(taskContents);
     resetDialog();
+
+    const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+    taskContentsArray.push(taskContents)
+    localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
+
     const newTaskDialog = document.querySelector("#new-task");
     newTaskDialog.close();
 });
+
+function initialiseTasks() {
+    const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+        
+    if (Array.isArray(taskContentsArray) === false) {
+        localStorage.setItem("taskContentsArray", JSON.stringify("[]"))
+    } else {
+        taskContentsArray.forEach(taskContents => {
+            addDataToTask(taskContents)
+        })
+    }
+}
+
+initialiseTasks()
