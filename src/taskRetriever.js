@@ -93,6 +93,7 @@ addTaskBTN.addEventListener("click", (event) => {
     resetDialog();
 
     const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+    
     taskContentsArray.push(taskContents)
     localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
 
@@ -104,7 +105,7 @@ function initialiseTasks() {
     const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
         
     if (Array.isArray(taskContentsArray) === false) {
-        localStorage.setItem("taskContentsArray", JSON.stringify("[]"))
+        localStorage.setItem("taskContentsArray", JSON.stringify([]))
     } else {
         taskContentsArray.forEach(taskContents => {
             addDataToTask(taskContents)
