@@ -76,8 +76,10 @@ function addDataToTask(taskContents) {
     newTask.title.textContent = taskContents.title;
     newTask.description.textContent = taskContents.description;
 
-    if (taskContents.dueDate.textContent !== "Set Date") {
+    if (taskContents.dueDate !== "Set Date") {
         newTask.dueDate.textContent = `Due: ${taskContents.dueDate}`;
+    } else {
+        newTask.dueDate.textContent = `Due: No due date`;
     }
 }
 
