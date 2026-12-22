@@ -38,12 +38,13 @@ function retrieveTask() {
     const description = taskForm.elements["new-task-desc"].value;
     const title = taskForm.elements["new-task-title"].value;
     const dueDate = document.querySelector("#set-date").textContent;
+    const projectTitle = document.querySelector("#main > h1").textContent
 
     if (description === "" || title === "") {
         return undefined;
     }
 
-    return { description, title, dueDate };
+    return { description, title, dueDate, projectTitle};
 }
 
 function cloneTask() {
@@ -57,9 +58,8 @@ function cloneTask() {
     const description = newTask.querySelector("div > p");
     const dueDate = newTask.querySelector("div > h5");
     const checkBTN = newTask.querySelector("img");
-    const projectTitle = document.querySelector("#main > h1").textContent
 
-    return { newTask, title, description, checkBTN, dueDate, projectTitle};
+    return { newTask, title, description, checkBTN, dueDate};
 }
 
 function resetDialog() {
@@ -107,14 +107,19 @@ addTaskBTN.addEventListener("click", (event) => {
 export function initialiseTasks() {
     const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
     const projectTitle = document.querySelector("#main > h1").textContent
-    console.log(projectTitle)
+    
         
     if (Array.isArray(taskContentsArray) === false) {
         localStorage.setItem("taskContentsArray", JSON.stringify([]))
     } else {
         taskContentsArray.forEach(taskContents => {
+            // console.log(`Taskcontent projectitle: ${taskContents.projectTitle}`)
             if (taskContents.projectTitle === projectTitle || projectTitle === "Inbox") {
                 addDataToTask(taskContents)
+            }
+
+            if(taskContents.projectTitle === undefined) {
+                taskContents.projectTitle = "Inbox"
             }
         })
     }

@@ -18,7 +18,10 @@ function addEvent(newProjectBTN) {
         const projectTitle = document.querySelector("#main > h1")
         projectTitle.textContent = newProjectBTN.textContent
 
-
+        const todoHolder = document.querySelector("#todo-holder");
+        while (todoHolder.lastElementChild) {
+            todoHolder.removeChild(todoHolder.lastElementChild);
+        }
         initialiseTasks()
     })
 }
