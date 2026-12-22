@@ -251,6 +251,8 @@ dialog::backdrop {
     flex-direction: column;
     gap: 10px;
     margin-top: 10px;
+    overflow: auto;
+    scrollbar-color: var(--gray-very-light-transparent) transparent;
 }
 
 .task > img:hover {
@@ -331,4 +333,10 @@ dialog::backdrop {
     flex-direction: column;
     gap: 15px;
     overflow: auto;
+
+    scrollbar-color: var(--gray-very-light-transparent) transparent;
+}
+
+#projects-holder > button {
+    min-height: 3em;
 }
