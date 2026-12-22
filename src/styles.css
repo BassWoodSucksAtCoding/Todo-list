@@ -325,3 +325,10 @@ dialog::backdrop {
 #calendar-title > button:hover {
     background-color: var(--gray-light);
 }
+
+#projects-holder {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: auto;
+}

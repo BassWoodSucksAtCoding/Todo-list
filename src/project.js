@@ -30,4 +30,5 @@ newProjectBTN.addEventListener("click", event => {
     event.preventDefault();
     const projectContents = retrieveProject()
     createProject(projectContents)
+    resetDialog()
 })
