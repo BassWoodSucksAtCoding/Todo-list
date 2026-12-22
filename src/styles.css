@@ -366,3 +366,15 @@ dialog::backdrop {
 #projects-holder > button {
     min-height: 2.3em;
 }
+
+.column-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin-left: auto;
+}
+
+.column-flex > img:hover {
+    cursor: pointer;
+}

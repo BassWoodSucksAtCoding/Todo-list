@@ -21,6 +21,24 @@ function addCheckEvent(newTask) {
     });
 }
 
+function addButtonEvents(newTask, taskContents) {
+    newTask.deleteBTN.addEventListener('click', event =>{
+        const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+
+        let counter = 0
+        for (let item of taskContentsArray){
+            console.log(item)
+            if (item.id === taskContents.id) {
+                taskContentsArray.splice(counter,1)
+            }
+            counter += 1
+        }
+        newTask.newTask.remove()
+
+        localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
+    })
+}
+
 function resetStyles(component) {
     component.style.textDecoration = "none";
     component.style.color = "#ffffff";
@@ -38,12 +56,13 @@ function retrieveTask() {
     const dueDate = document.querySelector("#set-date").textContent;
     const projectTitle = document.querySelector("#main > h1").textContent
     const priority = taskForm.elements["set-priority"].value;
+    const id = crypto.randomUUID();
 
     if (description === "" || title === "") {
         return undefined;
     }
 
-    return { description, title, dueDate, projectTitle, priority};
+    return { description, title, dueDate, projectTitle, priority, id};
 }
 
 function cloneTask() {
@@ -57,8 +76,10 @@ function cloneTask() {
     const description = newTask.querySelector("div > p");
     const dueDate = newTask.querySelector("div > h5");
     const checkBTN = newTask.querySelector("img");
+    const deleteBTN = newTask.querySelector("#delete-btn")
+    const editBTN = newTask.querySelector("#edit-btn")
 
-    return { newTask, title, description, checkBTN, dueDate};
+    return { newTask, title, description, checkBTN, dueDate, deleteBTN, editBTN};
 }
 
 function resetDialog() {
@@ -90,6 +111,8 @@ function addDataToTask(taskContents) {
     } else if (taskContents.priority === "3") {
         newTask.dueDate.style.color = "#bb4534"
     }
+
+    addButtonEvents(newTask, taskContents)
 }
 
 addTaskBTN.addEventListener("click", (event) => {
