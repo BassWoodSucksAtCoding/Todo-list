@@ -37,12 +37,13 @@ function retrieveTask() {
     const title = taskForm.elements["new-task-title"].value;
     const dueDate = document.querySelector("#set-date").textContent;
     const projectTitle = document.querySelector("#main > h1").textContent
+    const priority = taskForm.elements["set-priority"].value;
 
     if (description === "" || title === "") {
         return undefined;
     }
 
-    return { description, title, dueDate, projectTitle};
+    return { description, title, dueDate, projectTitle, priority};
 }
 
 function cloneTask() {
@@ -79,9 +80,15 @@ function addDataToTask(taskContents) {
     newTask.description.textContent = taskContents.description;
 
     if (taskContents.dueDate !== "Set Date") {
-        newTask.dueDate.textContent = `Due: ${taskContents.dueDate}`;
+        newTask.dueDate.textContent = `Due: ${taskContents.dueDate}\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Priority: ${taskContents.priority}`;
     } else {
-        newTask.dueDate.textContent = `Due: No due date`;
+        newTask.dueDate.textContent = `Due: No due date\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Priority: ${taskContents.priority}`;
+    }
+
+    if (taskContents.priority === "2") {
+        newTask.dueDate.style.color = "#d47b0e"
+    } else if (taskContents.priority === "3") {
+        newTask.dueDate.style.color = "#bb4534"
     }
 }
 
@@ -114,10 +121,6 @@ export function initialiseTasks() {
             // console.log(`Taskcontent projectitle: ${taskContents.projectTitle}`)
             if (taskContents.projectTitle === projectTitle || projectTitle === "Inbox") {
                 addDataToTask(taskContents)
-            }
-
-            if(taskContents.projectTitle === undefined) {
-                taskContents.projectTitle = "Inbox"
             }
         })
     }
