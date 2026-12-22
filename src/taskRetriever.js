@@ -56,8 +56,17 @@ function addButtonEvents(newTask, taskContents) {
         closeBTN.style.display = "none"
 
 
-        const newTaskContents = retrieveTask()
-        newTaskContents.description = "hhh"
+        const taskForm = document.querySelector("#new-task > form");
+        const description = taskForm.elements["new-task-desc"];
+        description.value = taskContents.description
+        const title = taskForm.elements["new-task-title"];
+        title.value = taskContents.title
+        const dueDate = document.querySelector("#set-date");
+        dueDate.textContent = taskContents.dueDate
+        const projectTitle = document.querySelector("#main > h1")
+        projectTitle.textContent = taskContents.projectTitle
+        const priority = taskForm.elements["set-priority"];
+        priority.value = taskContents.priority
 
 
         newConfirmBTN.addEventListener('click', event => {
