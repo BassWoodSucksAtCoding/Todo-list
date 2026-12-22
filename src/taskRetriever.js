@@ -67,6 +67,9 @@ function resetDialog() {
 
     const dueDate = document.querySelector("#set-date");
     dueDate.textContent = "Set Date";
+
+    const newTaskDialog = document.querySelector("#new-task");
+    newTaskDialog.close();
 }
 
 function addDataToTask(taskContents) {
@@ -98,9 +101,6 @@ addTaskBTN.addEventListener("click", (event) => {
     
     taskContentsArray.push(taskContents)
     localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
-
-    const newTaskDialog = document.querySelector("#new-task");
-    newTaskDialog.close();
 });
 
 function initialiseTasks() {

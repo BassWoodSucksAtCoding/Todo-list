@@ -11,8 +11,8 @@
 <body>
     <div id="sidebar">
         <div id="account">
-            <div>BW</div>
-            <h2>BassWood</h2>
+            <div>TM</div>
+            <h2>Tanzif</h2>
         </div>
 
         <div class="line-break"></div>
@@ -54,12 +54,11 @@
             <dialog id="new-project-dialog">
                 <form>
                     <div class="new-task-text">
-                        <input type="text" placeholder="Task Name" class="new-task-title" name="new-task-title" required>
-                        <input type="text" placeholder="Description" class="new-task-desc" name="new-task-desc" required>
+                        <input type="text" placeholder="Project Name" class="new-task-title" name="new-task-title" required>
                     </div>
 
                     <div class="new-task-buttons">
-                        <button type="submit" id="add-task" class="blue-button">Confirm</button>
+                        <button type="submit" id="add-project" class="blue-button">Confirm</button>
                         <button type="button" commandfor="new-project-dialog" command="close" class="close">Close</button>
                     </div>
                 </form>
@@ -77,7 +76,7 @@
             </button>
         </div>
         
-        <div id="projects-holder">
+        <div id="projects-holder" class="visible-buttons">
         </div>
     </div>
 
