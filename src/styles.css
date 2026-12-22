@@ -100,6 +100,18 @@ button {
     font-size: 10px;
 }
 
+select {
+    border-radius: 10px;
+    color: var(--font-color);
+    outline: none;
+    border: none;
+}
+
+option {
+    border: none;
+    outline: none;
+}
+
 button:hover {
     cursor: pointer;
 }
@@ -182,6 +194,7 @@ dialog {
 
 .blue-button {
     background-color: var(--secondary-color);
+    width: fit-content;
 }
 
 .blue-button:hover {
