@@ -58,11 +58,26 @@
 
         <div id="projects-heading">
             <h3>Projects</h3>
-            <img src="../Images/plus-square.svg" width="20px" height="20px">
+            <button command="show-modal" commandfor="new-project-dialog">
+                <img src="../Images/plus-square.svg" width="20px" height="20px" >
+            </button>
         </div>
         
         <div id="projects-holder">
         </div>
+
+        <dialog id="new-project-dialog">
+            <form>
+                <div id="new-project-dialog-text">
+                    <input type="text" placeholder="Project Name" id="new-project-title" name="new-project-title" required>
+                </div>
+
+                <div id="new-project-buttons">
+                    <button type="submit" id="confirm-new-project" class="blue-button">Confirm</button>
+                    <button type="button" commandfor="new-project-dialog" command="close" class="close">Close</button>
+                </div>
+            </form>
+        </dialog>
     </div>
 
     <div id="main">
