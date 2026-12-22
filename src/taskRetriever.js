@@ -21,21 +21,25 @@ function addCheckEvent(newTask) {
     });
 }
 
+function deleteTask(newTask, taskContents) {
+    const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+
+    let counter = 0
+    for (let item of taskContentsArray){
+        console.log(item)
+        if (item.id === taskContents.id) {
+            taskContentsArray.splice(counter,1)
+        }
+        counter += 1
+    }
+    newTask.newTask.remove()
+
+    localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
+}
+
 function addButtonEvents(newTask, taskContents) {
     newTask.deleteBTN.addEventListener('click', event =>{
-        const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
-
-        let counter = 0
-        for (let item of taskContentsArray){
-            console.log(item)
-            if (item.id === taskContents.id) {
-                taskContentsArray.splice(counter,1)
-            }
-            counter += 1
-        }
-        newTask.newTask.remove()
-
-        localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
+        deleteTask(newTask, taskContents) 
     })
 
     newTask.editBTN.addEventListener('click', event => {
@@ -71,7 +75,15 @@ function addButtonEvents(newTask, taskContents) {
 
         newConfirmBTN.addEventListener('click', event => {
             event.preventDefault()
-            
+
+            const newTaskContents = retrieveTask()
+            if (newTaskContents === undefined) {
+                return
+            }
+
+            deleteTask(newTask, newTaskContents) 
+            newTaskContents.id = taskContents.id  
+            addDataToTask(newTaskContents);         
 
             newCloseBTN.remove()
             newConfirmBTN.remove()
@@ -113,6 +125,10 @@ function retrieveTask() {
     const projectTitle = document.querySelector("#main > h1").textContent
     const priority = taskForm.elements["set-priority"].value;
     const id = crypto.randomUUID();
+
+    if (description === "" || title === "") {
+        return undefined;
+    }
 
     return { description, title, dueDate, projectTitle, priority, id};
 }
@@ -173,7 +189,7 @@ addTaskBTN.addEventListener("click", (event) => {
     event.preventDefault();
     const taskContents = retrieveTask();
 
-    if (taskContents.description === "" || taskContents.title === "") {
+    if (taskContents === undefined) {
         return;
     }
 
