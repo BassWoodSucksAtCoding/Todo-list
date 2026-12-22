@@ -72,3 +72,6 @@ newProjectBTN.addEventListener("click", event => {
 })
 
 initialiseProjects()
+
+const inbox = document.querySelector("#inbox-btn")
+addEvent(inbox)

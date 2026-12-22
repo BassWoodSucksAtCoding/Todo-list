@@ -23,13 +23,11 @@ function addCheckEvent(newTask) {
 
 function resetStyles(component) {
     component.style.textDecoration = "none";
-    component.style.fontStyle = "";
     component.style.color = "#ffffff";
 }
 
 function checkedStyles(component) {
     component.style.textDecoration = "line-through";
-    component.style.fontStyle = "italic";
     component.style.color = "#ffffff67";
 }
 
