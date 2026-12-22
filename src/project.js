@@ -15,6 +15,7 @@ function createProject(projectContents) {
     const projectHolder = document.querySelector("#projects-holder")
     const newProjectBTN = document.createElement("button")
     newProjectBTN.textContent = projectContents.title
+    newProjectBTN.classList.add("invisible-buttons")
     projectHolder.appendChild(newProjectBTN)
 }
 
@@ -27,6 +28,7 @@ function resetDialog() {
 }
 
 function initialiseProjects() {
+  
     const projectContentsArray = JSON.parse(localStorage.getItem("projectContentsArray")) || [];
         
     if (Array.isArray(projectContentsArray) === false) {
