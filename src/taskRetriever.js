@@ -21,10 +21,6 @@ function addCheckEvent(newTask) {
     });
 }
 
-function deleteTaks() {
-    
-}
-
 function addButtonEvents(newTask, taskContents) {
     newTask.deleteBTN.addEventListener('click', event =>{
         const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
@@ -56,10 +52,36 @@ function addButtonEvents(newTask, taskContents) {
         newTaskButtons.appendChild(newConfirmBTN)
         newTaskButtons.appendChild(newCloseBTN)
 
+        confirmBTN.style.display = "none"
+        closeBTN.style.display = "none"
+
+
+        const newTaskContents = retrieveTask()
+        newTaskContents.description = "hhh"
+
+
         newConfirmBTN.addEventListener('click', event => {
             event.preventDefault()
-            const newTaskContents = retrieveTask()
-            console.log(newTaskContents)
+            
+
+            newCloseBTN.remove()
+            newConfirmBTN.remove()
+            newTaskDialog.close()
+            resetDialog()
+
+            confirmBTN.style.display = "block"
+            closeBTN.style.display = "block"
+        })
+
+        newCloseBTN.addEventListener('click', event=> {
+            event.preventDefault()
+            newCloseBTN.remove()
+            newConfirmBTN.remove()
+            newTaskDialog.close()
+            resetDialog()
+
+            confirmBTN.style.display = "block"
+            closeBTN.style.display = "block"
         })
     })
 }
@@ -83,12 +105,10 @@ function retrieveTask() {
     const priority = taskForm.elements["set-priority"].value;
     const id = crypto.randomUUID();
 
-    if (description === "" || title === "") {
-        return undefined;
-    }
-
     return { description, title, dueDate, projectTitle, priority, id};
 }
+
+
 
 function cloneTask() {
     const progenitorTask = document.querySelector("#progenitor-task");
@@ -144,7 +164,7 @@ addTaskBTN.addEventListener("click", (event) => {
     event.preventDefault();
     const taskContents = retrieveTask();
 
-    if (taskContents === undefined) {
+    if (taskContents.description === "" || taskContents.title === "") {
         return;
     }
 
