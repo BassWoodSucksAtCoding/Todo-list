@@ -26,9 +26,30 @@ function resetDialog() {
     projectForm.reset();
 }
 
+function initialiseProjects() {
+    const projectContentsArray = JSON.parse(localStorage.getItem("projectContentsArray")) || [];
+        
+    if (Array.isArray(projectContentsArray) === false) {
+        localStorage.setItem("projectContentsArray", JSON.stringify([]))
+    } else {
+        projectContentsArray.forEach(projectContents => {
+            createProject(projectContents)
+        })
+    }
+}
+
 newProjectBTN.addEventListener("click", event => {
     event.preventDefault();
     const projectContents = retrieveProject()
+    if (projectContents === undefined) {
+        return;
+    }
     createProject(projectContents)
+
+    const projectContentsArray = JSON.parse(localStorage.getItem("projectContentsArray")) || [];
+    projectContentsArray.push(projectContents)
+    localStorage.setItem("projectContentsArray", JSON.stringify(projectContentsArray))
     resetDialog()
 })
+
+initialiseProjects()
