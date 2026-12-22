@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><script defer src="main.js"></script></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List | Odin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<body>
+    <div id="sidebar">
+        <div id="account">
+            <div>TM</div>
+            <h2>Tanzif</h2>
+        </div>
+
+        <div class="line-break"></div>
+
+        <div class="visible-buttons">
+            <button command="show-modal" commandfor="new-task">Add Task</button>
+
+            <dialog id="new-task">
+                <form>
+                    <div class="new-task-text">
+                        <input type="text" placeholder="Task Name" class="new-task-title" name="new-task-title" required>
+                        <input type="text" placeholder="Description" class="new-task-desc" name="new-task-desc" required>
+                    </div>
+
+                    <div class="new-task-buttons">
+                        <button type="button" id="set-date" class="blue-button">Set Date</button>
+                        <select name="set-priority" class="blue-button" id="set-priority">
+                            <option value="1">Priority: 1</option>
+                            <option value="2">Priority: 2</option>
+                            <option value="3">Priority: 3</option>
+                        </select>
+                        <button type="submit" id="add-task" class="blue-button">Confirm</button>
+                        <button type="button" commandfor="new-task" command="close" class="close">Close</button>
+                    </div>
+                </form>
+                <div id="calendar">
+                    <div id="calendar-title">
+                        <button id="previous-month">&lt;</button>
+                        <h3>December 2026</h3>
+                        <button id="next-month">&#62;</button>
+                    </div>
+                    <div id="days">
+                        <button class="title-date">S</button>
+                        <button class="title-date">M</button>
+                        <button class="title-date">T</button>
+                        <button class="title-date">W</button>
+                        <button class="title-date">T</button>
+                        <button class="title-date">F</button>
+                        <button class="title-date">S</button>
+                    </div>
+                </div>
+            </dialog>
+
+            <dialog id="new-project-dialog">
+                <form>
+                    <div class="new-task-text">
+                        <input type="text" placeholder="Project Name" class="new-task-title" name="new-task-title" required>
+                    </div>
+
+                    <div class="new-task-buttons">
+                        <button type="submit" id="add-project" class="blue-button">Confirm</button>
+                        <button type="button" commandfor="new-project-dialog" command="close" class="close">Close</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <button class="invisible-buttons" id="inbox-btn">Inbox</button>
+        </div>
+
+        <div class="line-break"></div>
+
+        <div id="projects-heading">
+            <h3>Projects</h3>
+            <button command="show-modal" commandfor="new-project-dialog">
+                <img src="796e448be6555c714f25.svg" width="20px" height="20px" >
+            </button>
+        </div>
+        
+        <div id="projects-holder">
+        </div>
+    </div>
+
+    <div id="main">
+        <h1>Inbox</h1>
+        <div id="todo-holder">
+            
+        </div>
+        <div class="task" id="progenitor-task">
+            <img src="ac840d65e92682cf305d.svg" width="30em">
+            <div>
+                <h2>Task Name</h2>
+                <p>Description</p>
+                <h5>Due: No due date</h5>
+            </div>
+            <div class="column-flex">
+                <img class="square-img-btn" id="delete-btn" src="d22f36e55ff629204f9f.svg" width="30px" height="30px">
+                <img class="square-img-btn" id="edit-btn" src="d6394c4ef2f4a4f1dbc2.svg" width="30px" height="30px">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
