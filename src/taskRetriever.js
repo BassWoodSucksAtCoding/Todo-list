@@ -21,6 +21,10 @@ function addCheckEvent(newTask) {
     });
 }
 
+function deleteTaks() {
+    
+}
+
 function addButtonEvents(newTask, taskContents) {
     newTask.deleteBTN.addEventListener('click', event =>{
         const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
@@ -36,6 +40,27 @@ function addButtonEvents(newTask, taskContents) {
         newTask.newTask.remove()
 
         localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
+    })
+
+    newTask.editBTN.addEventListener('click', event => {
+        const newTaskDialog = document.querySelector("#new-task")
+        newTaskDialog.showModal()
+
+        const confirmBTN = newTaskDialog.querySelector("#add-task")
+        const closeBTN = newTaskDialog.querySelector(".close")
+
+        const newConfirmBTN = confirmBTN.cloneNode(true)
+        const newCloseBTN = closeBTN.cloneNode(true)
+        const newTaskButtons = newTaskDialog.querySelector(".new-task-buttons")
+
+        newTaskButtons.appendChild(newConfirmBTN)
+        newTaskButtons.appendChild(newCloseBTN)
+
+        newConfirmBTN.addEventListener('click', event => {
+            event.preventDefault()
+            const newTaskContents = retrieveTask()
+            console.log(newTaskContents)
+        })
     })
 }
 
