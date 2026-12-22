@@ -23,6 +23,7 @@ body {
     font-family: "Inter", sans-serif;
 
     background-color: var(--gray-dark);
+
 }
 
 h1 {
@@ -176,7 +177,7 @@ dialog {
     color: var(--font-color);
 
     width: 50vw;
-    margin-top: 5vh;
+    margin-bottom: 360px;
 }
 
 .close,
@@ -286,7 +287,7 @@ dialog::backdrop {
 
 #calendar {
     width: 300px;
-    height: 340px;
+    height: 315px;
 
     border: 3px solid var(--gray-light);
     background-color: var(--gray);
