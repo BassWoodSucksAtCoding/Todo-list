@@ -1,3 +1,5 @@
+import {initialiseTasks} from "./taskRetriever.js"
+
 const newProjectBTN = document.querySelector("#add-project");
 
 function retrieveProject() {
@@ -11,12 +13,24 @@ function retrieveProject() {
     return { title };
 }
 
+function addEvent(newProjectBTN) {
+    newProjectBTN.addEventListener('click', event => {
+        const projectTitle = document.querySelector("#main > h1")
+        projectTitle.textContent = newProjectBTN.textContent
+
+
+        initialiseTasks()
+    })
+}
+
 function createProject(projectContents) {
     const projectHolder = document.querySelector("#projects-holder")
     const newProjectBTN = document.createElement("button")
     newProjectBTN.textContent = projectContents.title
     newProjectBTN.classList.add("invisible-buttons")
     projectHolder.appendChild(newProjectBTN)
+
+    addEvent(newProjectBTN)
 }
 
 function resetDialog() {

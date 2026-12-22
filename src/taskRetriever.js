@@ -57,8 +57,9 @@ function cloneTask() {
     const description = newTask.querySelector("div > p");
     const dueDate = newTask.querySelector("div > h5");
     const checkBTN = newTask.querySelector("img");
+    const projectTitle = document.querySelector("#main > h1").textContent
 
-    return { newTask, title, description, checkBTN, dueDate };
+    return { newTask, title, description, checkBTN, dueDate, projectTitle};
 }
 
 function resetDialog() {
@@ -103,14 +104,18 @@ addTaskBTN.addEventListener("click", (event) => {
     localStorage.setItem("taskContentsArray", JSON.stringify(taskContentsArray))
 });
 
-function initialiseTasks() {
+export function initialiseTasks() {
     const taskContentsArray = JSON.parse(localStorage.getItem("taskContentsArray")) || [];
+    const projectTitle = document.querySelector("#main > h1").textContent
+    console.log(projectTitle)
         
     if (Array.isArray(taskContentsArray) === false) {
         localStorage.setItem("taskContentsArray", JSON.stringify([]))
     } else {
         taskContentsArray.forEach(taskContents => {
-            addDataToTask(taskContents)
+            if (taskContents.projectTitle === projectTitle || projectTitle === "Inbox") {
+                addDataToTask(taskContents)
+            }
         })
     }
 }
