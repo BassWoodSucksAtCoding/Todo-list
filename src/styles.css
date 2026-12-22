@@ -131,9 +131,15 @@ button:hover {
     justify-content: space-between;
 }
 
-#projects-heading > img:hover {
+#projects-heading img:hover {
     content: url(../Images/plus-square-filled.svg);
     cursor: pointer;
+}
+
+#projects-heading > button {
+    width: fit-content;
+    height: fit-content;
+    background-color: transparent;
 }
 
 dialog {
@@ -145,6 +151,7 @@ dialog {
     color: var(--font-color);
 
     width: 50vw;
+    margin-top: 250px;
 }
 
 .close,
@@ -177,14 +184,14 @@ dialog button {
     height: 2em;
 }
 
-#new-task-buttons {
+.new-task-buttons {
     display: flex;
     gap: 10px;
 
     padding-top: 20px;
 }
 
-#new-task-text {
+.new-task-text {
     display: flex;
     flex-direction: column;
     align-items: baseline;
@@ -207,25 +214,21 @@ input {
     text-indent: 5px;
 }
 
-#new-task {
-    margin-top: 250px;
-}
-
-#new-task::backdrop {
+dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.39); 
   backdrop-filter: blur(2px);
 }
 
-#new-task-title {
+.new-task-title {
     font-size: 30px;
 }
 
-#new-task-title::placeholder {
+.new-task-title::placeholder {
     color: var(--font-color);
 }
 
-#new-task-desc::placeholder,
-#new-task-desc {
+.new-task-desc::placeholder,
+.new-task-desc {
     color: var(--gray-very-light);
 }
 
@@ -251,10 +254,6 @@ input {
 
 .task > img:hover {
     cursor: pointer;
-}
-
-#new-task {
-    position: relative;
 }
 
 #calendar {
